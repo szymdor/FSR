@@ -1,10 +1,8 @@
 #include <ArduinoBLE.h>
 
-BLEService fsrService("15"); // Sensor
-//Alternatywa: 1815 - Automation I/O Service
+BLEService fsrService("15");
 
-BLECharacteristic fsrReading("540", BLERead | BLENotify, 2); //Generic Sensor
-//Alternatywa: 2A58 - Analog Input 
+BLECharacteristic fsrReading("540", BLERead | BLENotify, 2);
 
 const int fsrPin = 34;
 
@@ -38,7 +36,7 @@ void loop() {
       splitValue[0] = currentValue >> 8;
       splitValue[1] = currentValue;
       fsrReading.writeValue(splitValue,2);
-      //Serial.println(currentValue);
     }
   }
 }
+
