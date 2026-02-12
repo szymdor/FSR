@@ -2,7 +2,7 @@
 
 BLEService fsrService("15");
 
-BLECharacteristic fsrReading("540", BLERead | BLENotify, 2);
+BLECharacteristic fsrReading("40", BLERead | BLENotify, 2);
 
 const int fsrPin = 34;
 
@@ -18,6 +18,7 @@ void setup() {
 
   BLE.setLocalName("FSR");
   BLE.setAdvertisedService(fsrService);
+  BLE.setDeviceName("FSR");
 
   fsrService.addCharacteristic(fsrReading);
 
@@ -36,7 +37,7 @@ void loop() {
       splitValue[0] = currentValue >> 8;
       splitValue[1] = currentValue;
       fsrReading.writeValue(splitValue,2);
+      delay(50);
     }
   }
 }
-
